@@ -1,5 +1,16 @@
 /*global module:false*/
-module.exports = function (grunt) {
+module.exports = {
+    meta: {
+        docs: {},
+    fixable: "code",
+        schema: []
+    },
+    create: function (grunt) {
+    let newCurrentCodePath;
+    let newCurrentSegments;
+    const allCurrentSegments = [];
+    
+        const contextSourceCode = context.sourceCode ?? context.getSourceCode();
   var sourceFiles = ['camel_case.js', 'no-*.js', 'potential-point-free.js'];
 
   grunt.initConfig({
@@ -41,4 +52,5 @@ module.exports = function (grunt) {
 
   grunt.registerTask('lint', ['filenames', 'jshint', 'jscs', 'eslint']);
   grunt.registerTask('default', ['deps-ok', 'nice-package', 'lint']);
+}
 };
