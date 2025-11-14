@@ -30,21 +30,56 @@ function isPotentialPointFree(node) {
     hasSameArguments(node);
 }
 
-module.exports = function (context) {
+module.exports = {
+    meta: {
+        docs: {},
+    fixable: "code",
+        schema: []
+    },
+    create: function (context) {
+    let newCurrentCodePath;
+    let newCurrentSegments;
+    const allCurrentSegments = [];
+    
+        const contextSourceCode = context.sourceCode ?? context.getSourceCode();
   'use strict';
 
   // read http://bahmutov.calepin.co/point-free-programming-is-not-pointless.html
   // for advantages of point-free programming
 
   return {
+                onCodePathStart(codePath) {
+                  newCurrentCodePath = codePath;
+                  allCurrentSegments.push(newCurrentSegments);
+                  newCurrentSegments = new Set();
+                },
+                onCodePathEnd(codePath) {
+                  newCurrentCodePath = codePath.upper;
+                  newCurrentSegments = allCurrentSegments.pop();
+                },
+                onCodePathSegmentStart(segment) {
+                  newCurrentSegments.add(segment);
+                },
+                onCodePathSegmentEnd(segment) {
+                  newCurrentSegments.delete(segment);
+                },
+                onUnreachableCodePathSegmentStart(segment) {
+                  newCurrentSegments.add(segment);
+                },
+                onUnreachableCodePathSegmentEnd(segment) {
+                  newCurrentSegments.delete(segment);
+                },
+                
     FunctionExpression: function (node) {
       // console.log('function expression', node.id && node.id.name);
 
       if (isPotentialPointFree(node)) {
         // console.log('potential point-free candidate', node.id && node.id.name);
         // console.log(node.body.body[0].expression.arguments);
-        context.report(node, node.id && node.id.name || 'function' + ' could potentially be point-free');
+        contextSourceCode.report(node, node.id && node.id.name || 'function' + ' could potentially be point-free');
       }
     }
-  };
+  
+              };
+}
 };
