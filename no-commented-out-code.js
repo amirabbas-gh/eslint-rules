@@ -47,10 +47,16 @@ function cut(str) {
   return line;
 }
 
-module.exports = function (context) {
+module.exports = {
+  meta: {
+    docs: {},
+    schema: []
+  },
+  create: function (context) {
+    const contextSourceCode = context.sourceCode ?? context.getSourceCode();
   'use strict';
 
-  var comments = context.getAllComments();
+  var comments = contextSourceCode.getAllComments();
 
   comments.filter(function (comment) {
     return isValidCode(comment.value.trim());
@@ -58,10 +64,11 @@ module.exports = function (context) {
     var code = cut(commentedCode.value.trim());
     var lines = commentedCode.loc.end.line - commentedCode.loc.start.line + 1;
     var linesMsg = '(' + lines + ' line' + (lines === 1 ? '' : 's') + ')';
-    context.report({
+    contextSourceCode.report({
       loc: commentedCode.loc
     }, 'commented out code ' + quote(code) + ' ' + linesMsg);
   });
 
   return {};
+}
 };

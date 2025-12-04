@@ -1,8 +1,15 @@
-module.exports = function (context) {
+module.exports = {
+  meta: {
+    docs: {},
+    schema: []
+  },
+  create: function (context) {
+    const contextSourceCode = context.sourceCode ?? context.getSourceCode();
   'use strict';
   return {
     Function: function (node) {
-      context.report(node, 'for loops are not allowed', { identifier: node.name });
+      contextSourceCode.report(node, 'for loops are not allowed', { identifier: node.name });
     }
   };
+}
 };
