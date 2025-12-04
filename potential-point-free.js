@@ -30,7 +30,13 @@ function isPotentialPointFree(node) {
     hasSameArguments(node);
 }
 
-module.exports = function (context) {
+module.exports = {
+  meta: {
+    docs: {},
+    schema: []
+  },
+  create: function (context) {
+    const contextSourceCode = context.sourceCode ?? context.getSourceCode();
   'use strict';
 
   // read http://bahmutov.calepin.co/point-free-programming-is-not-pointless.html
@@ -43,8 +49,9 @@ module.exports = function (context) {
       if (isPotentialPointFree(node)) {
         // console.log('potential point-free candidate', node.id && node.id.name);
         // console.log(node.body.body[0].expression.arguments);
-        context.report(node, node.id && node.id.name || 'function' + ' could potentially be point-free');
+        contextSourceCode.report(node, node.id && node.id.name || 'function' + ' could potentially be point-free');
       }
     }
   };
+}
 };
