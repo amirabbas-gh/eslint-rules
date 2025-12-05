@@ -1,4 +1,9 @@
-module.exports = function (context) {
+module.exports = {
+  meta: {
+    docs: {},
+    schema: [] // TODO: Define schema - this rule uses context.options
+  },
+  create: function (context) {
   'use strict';
 
   // TODO use context.getSourceLines()
@@ -16,4 +21,5 @@ module.exports = function (context) {
   }
 
   return {};
+}
 };
